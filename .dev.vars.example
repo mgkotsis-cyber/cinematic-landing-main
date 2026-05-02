@@ -1,0 +1,7 @@
+﻿WP_API_BASE=https://your-wordpress-site.com/wp-json
+WP_CONTENT_ENDPOINT=https://your-wordpress-site.com/wp-json/entertainer/v1/content
+WP_SAVE_ENDPOINT=https://your-wordpress-site.com/wp-json/entertainer/v1/content
+WP_UPLOAD_ENDPOINT=https://your-wordpress-site.com/wp-json/wp/v2/media
+WP_USERNAME=your-wp-username
+WP_APP_PASSWORD=xxxx xxxx xxxx xxxx xxxx xxxx
+ADMIN_TOKEN=change-this-token

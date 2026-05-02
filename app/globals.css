@@ -1,0 +1,421 @@
+:root {
+  color-scheme: dark;
+  --brand-accent: #ffffff;
+  --brand-accent-rgb: 255, 255, 255;
+  --glass-blur: 32px;
+  --glass-tint: rgba(255, 255, 255, 0.04);
+  --glass-highlight: rgba(255, 255, 255, 0.2);
+  --glass-shadow: rgba(0, 0, 0, 0.4);
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --glass-bg: rgba(26, 26, 28, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  /* Softer general border */
+  --glass-border-light: rgba(255, 255, 255, 0.12);
+  /* 1px glow edge */
+  --pill-bg: rgba(255, 255, 255, 0.1);
+  --pill-border: rgba(255, 255, 255, 0.15);
+  --pill-text: #ffffff;
+  --focus-ring-1: rgba(255, 255, 255, 0.8);
+  --focus-ring-2: rgba(255, 255, 255, 0.2);
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-spring: cubic-bezier(0.25, 1, 0.5, 1);
+  --motion-fast: 200ms;
+  --motion-medium: 300ms;
+  --motion-slow: 500ms;
+  --content-max-width: 1280px;
+  --content-gutter-desktop: 2rem;
+  --content-gutter-mobile: 1.2rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+  background: #050505;
+  color: #fff;
+  font-family: var(--font-ui), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  scroll-behavior: smooth;
+  font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body::before {
+  content: none;
+}
+
+.appShell {
+  flex: 1;
+  position: relative;
+  z-index: 1;
+  overflow-x: hidden;
+}
+
+.routeTransition {
+  animation: routeIn 380ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)) both;
+}
+
+/* ── Scroll-triggered reveal ─────────────────────────────────────── */
+.reveal-hidden {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(3px);
+  transition:
+    opacity 560ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    transform 560ms var(--ease-spring, cubic-bezier(0.22, 1, 0.36, 1)),
+    filter 560ms ease;
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Category Accents ────────────────────────────────────────── */
+[data-accent="music"] { --accent-color: #b8fd00; }
+[data-accent="theater"] { --accent-color: #ff2d55; }
+[data-accent="cinema"] { --accent-color: #007aff; }
+[data-accent="festivals"] { --accent-color: #ff9500; }
+[data-accent="shows"] { --accent-color: #af52de; }
+[data-accent="sports"] { --accent-color: #5856d6; }
+[data-accent="default"] { --accent-color: #ffffff; }
+
+a {
+  color: inherit;
+}
+
+/* ── Global focus ring (fallback for any element not styled individually) ── */
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.86);
+  outline-offset: 3px;
+}
+
+/* Elements that manage their own focus ring via box-shadow — suppress outline */
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+[role="option"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--focus-ring-1, rgba(255, 255, 255, 0.86)),
+    0 0 0 5px var(--focus-ring-2, rgba(170, 190, 214, 0.3));
+}
+
+.container {
+  width: min(var(--content-max-width), calc(100vw - var(--content-gutter-desktop)));
+  margin: 2rem auto 3rem;
+}
+
+.emptyState,
+.stateCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.25rem;
+}
+
+.emptyState::before,
+.stateCard::before {
+  content: none;
+}
+
+.emptyState h1,
+.stateCard h2 {
+  margin: 0 0 0.5rem;
+}
+
+.emptyState p,
+.stateCard p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.65);
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.retryBtn {
+  margin-top: 1rem;
+  border: none;
+  background: #ffffff;
+  color: #000000;
+  border-radius: 999px;
+  font-weight: 600;
+  padding: 0.65rem 1.2rem;
+  font-size: 0.95rem;
+  text-decoration: none;
+  display: inline-block;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.retryBtn:hover {
+  opacity: 0.9;
+}
+
+.retryBtn:active {
+  transform: scale(0.98);
+}
+
+.retryBtn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.84);
+}
+
+.loadingShell {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.pageSkeleton {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.heroSkeleton,
+.rowsSkeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-light);
+  border-radius: 18px;
+  padding: 0.85rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.heroSkeleton {
+  min-height: clamp(360px, 58vh, 520px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.58rem;
+}
+
+.rowsSkeleton {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.skeletonCards {
+  display: flex;
+  gap: 0.65rem;
+}
+
+.skimmer {
+  background: linear-gradient(105deg,
+      rgba(255, 255, 255, 0.08) 30%,
+      rgba(255, 255, 255, 0.24) 48%,
+      rgba(255, 255, 255, 0.08) 66%);
+  background-size: 240% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+.skeletonPill {
+  width: 120px;
+  height: 22px;
+  border-radius: 999px;
+}
+
+.skeletonTitle {
+  width: min(620px, 72vw);
+  height: clamp(28px, 3.6vw, 44px);
+  border-radius: 10px;
+}
+
+.skeletonText,
+.skeletonTextShort {
+  height: 12px;
+  border-radius: 999px;
+}
+
+.skeletonText {
+  width: min(520px, 70vw);
+}
+
+.skeletonTextShort {
+  width: min(420px, 58vw);
+}
+
+.skeletonButton {
+  width: 130px;
+  /* Reduced width */
+  height: 38px;
+  /* Reduced height */
+  border-radius: 999px;
+  margin-top: 0.12rem;
+}
+
+.skeletonRowTitle {
+  width: 180px;
+  height: 22px;
+  border-radius: 8px;
+}
+
+.skeletonCard {
+  width: min(42vw, 242px);
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+}
+
+.brandLoading {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 99999;
+  background: radial-gradient(circle at center, #0a111a 0%, #030508 100%);
+  display: grid;
+  place-content: center;
+}
+
+.brandLoadingContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  animation: loadingFadeIn 0.8s var(--ease-standard) forwards;
+}
+
+@keyframes loadingFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.brandLoadingLogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+  animation: logoPulse 1.8s var(--ease-spring) infinite alternate;
+}
+
+.brandLoadingLogo img {
+  height: clamp(2rem, 8vw, 4.6rem);
+  width: auto;
+  display: block;
+}
+
+.brandLoadingBar {
+  width: min(320px, 74vw);
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.brandLoadingBar span {
+  display: block;
+  height: 100%;
+  width: 30%;
+  border-radius: 999px;
+  background: #ffffff;
+  animation: brandLoad 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: min(var(--content-max-width), calc(100vw - var(--content-gutter-mobile)));
+    margin: 1.5rem auto 2.3rem;
+  }
+}
+
+@keyframes brandLoad {
+  0% {
+    transform: translateX(-120%);
+  }
+
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes logoPulse {
+  from {
+    opacity: 0.72;
+    transform: scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.01);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+
+  to {
+    background-position: -100% 0;
+  }
+}
+
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}

@@ -1,0 +1,82 @@
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(24px) saturate(130%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg, 20px);
+  padding: 1.25rem;
+  box-shadow:
+    0 24px 52px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    inset 0 -12px 34px rgba(0, 0, 0, 0.18);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(560px 110px at 22% 0%, rgba(255, 255, 255, 0.2), transparent 62%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent 34%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  line-height: 1.2;
+}
+
+.meta {
+  margin: 0.35rem 0 0;
+  color: #acc0d6;
+  font-size: 0.9rem;
+}
+
+.content {
+  margin-top: 1rem;
+  color: #dbe4f0;
+  line-height: 1.7;
+  font-size: 0.98rem;
+}
+
+.content :global(h2),
+.content :global(h3),
+.content :global(h4) {
+  margin: 1.35rem 0 0.6rem;
+  line-height: 1.3;
+  color: #f2f7ff;
+}
+
+.content :global(p) {
+  margin: 0 0 0.95rem;
+}
+
+.content :global(ul),
+.content :global(ol) {
+  margin: 0.2rem 0 1rem;
+  padding-left: 1.25rem;
+}
+
+.content :global(li + li) {
+  margin-top: 0.35rem;
+}
+
+.content :global(a),
+.link {
+  color: var(--brand-accent, #b7ff00);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.fallback {
+  margin-top: 1rem;
+  color: #dbe4f0;
+}
+
+.fallback p {
+  margin: 0 0 0.6rem;
+}

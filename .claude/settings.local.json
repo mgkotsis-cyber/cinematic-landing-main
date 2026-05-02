@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx next build:*)",
+      "WebFetch(domain:cms.entertainer.gr)",
+      "Bash(grep -E \"^\\\\.\\\\/[^/]+$\")",
+      "mcp__Claude_Preview__preview_start"
+    ]
+  }
+}

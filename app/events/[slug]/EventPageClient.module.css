@@ -1,0 +1,395 @@
+/* ═══════════════════════════════
+   Event Page — Cinematic Template
+   ═══════════════════════════════ */
+
+/* ── Page wrapper ── */
+.page {
+  min-height: 100dvh;
+  background: #080c14;
+  color: #fff;
+}
+
+/* ══════════ HERO ══════════ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+}
+
+/* Responsive hero videos */
+.desktopVideo { display: block; }
+.mobileVideo  { display: none; }
+
+@media (max-width: 768px) {
+  .desktopVideo { display: none; }
+  .mobileVideo  { display: block; }
+}
+
+.heroBgFallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0d1220 0%, #1a2540 100%);
+  z-index: 0;
+}
+
+/* Layered cinematic overlay */
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(0deg, rgba(8, 12, 20, 0.92) 0%, rgba(8, 12, 20, 0.45) 40%, rgba(8, 12, 20, 0.15) 70%, transparent 100%),
+    linear-gradient(90deg, rgba(8, 12, 20, 0.6) 0%, transparent 60%);
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+  padding: 0 min(6vw, 5rem) 5rem;
+  max-width: 720px;
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.heroCategoryBadge {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(184, 253, 0, 0.15);
+  border: 1px solid rgba(184, 253, 0, 0.45);
+  color: #b8fd00;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  width: fit-content;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.heroCategoryBadge:hover {
+  background: rgba(184, 253, 0, 0.25);
+  border-color: rgba(184, 253, 0, 0.7);
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
+}
+
+.heroLocation {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.heroLocation svg {
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.heroTicketBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #b8fd00;
+  color: #000;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  width: fit-content;
+  margin-top: 0.5rem;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 6px 28px rgba(184, 253, 0, 0.28);
+}
+
+.heroTicketBtn:hover {
+  background: #d4ff40;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 36px rgba(184, 253, 0, 0.44);
+}
+
+/* scroll cue */
+.scrollCue {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: scrollBounce 2.4s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ══════════ BODY ══════════ */
+.body {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0 8rem;
+}
+
+.bodyShell {
+  width: min(1100px, calc(100vw - max(3rem, 5vw) * 2));
+  margin: 0 auto;
+  display: grid;
+  gap: 4rem;
+}
+
+/* ── Eyebrow label ── */
+.eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b8fd00;
+  margin-bottom: 0.5rem;
+}
+
+/* ── Dates section ── */
+.datesSectionHeader {
+  margin-bottom: 2rem;
+}
+
+.datesTitle {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/* Grid: 1 col → 2 col → 3 col */
+.datesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+  gap: 1.2rem;
+}
+
+/* ── Date Card ── */
+.dateCard {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 1.5rem 1.6rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07) 0%,
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.dateCard:hover {
+  border-color: rgba(184, 253, 0, 0.28);
+  box-shadow: 0 12px 44px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(184, 253, 0, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Calendar icon part */
+.dateCardCalendar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  padding: 0.8rem 1rem;
+  border-radius: 14px;
+  background: rgba(184, 253, 0, 0.1);
+  border: 1px solid rgba(184, 253, 0, 0.22);
+  gap: 0.1rem;
+}
+
+.dateCardWeekday {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b8fd00;
+  opacity: 0.85;
+}
+
+.dateCardDay {
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff;
+  letter-spacing: -0.02em;
+}
+
+.dateCardMonthYear {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  line-height: 1.3;
+}
+
+/* Right side: location + button */
+.dateCardBody {
+  display: grid;
+  gap: 0.75rem;
+  align-items: start;
+}
+
+.dateCardLocation {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.dateCardLocation svg {
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.dateCardTicketBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #b8fd00;
+  color: #000;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 0.65rem 1.25rem;
+  border-radius: 999px;
+  width: fit-content;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(184, 253, 0, 0.22);
+}
+
+.dateCardTicketBtn:hover {
+  background: #d4ff40;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(184, 253, 0, 0.38);
+}
+
+.dateCardNoTickets {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.38);
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ── Post content ── */
+.contentSection {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.postContent {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  font-weight: 500;
+  margin-top: 1.2rem;
+}
+
+.postContent p {
+  margin: 0 0 1.2em;
+}
+
+.postContent h2, .postContent h3 {
+  color: #fff;
+  font-weight: 800;
+  margin: 1.6em 0 0.6em;
+  line-height: 1.25;
+}
+
+.postContent a {
+  color: #b8fd00;
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 253, 0, 0.4);
+}
+
+.postContent a:hover {
+  text-decoration-color: rgba(184, 253, 0, 0.9);
+}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media (max-width: 640px) {
+  .heroContent {
+    padding: 0 1.4rem 4rem;
+    max-width: 100%;
+  }
+
+  .heroTitle {
+    font-size: clamp(1.8rem, 8vw, 2.8rem);
+  }
+
+  .heroTicketBtn {
+    font-size: 0.95rem;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .body {
+    padding: 2.5rem 0 10rem;
+  }
+
+  .bodyShell {
+    width: calc(100vw - 2.4rem);
+    gap: 3rem;
+  }
+
+  .datesGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .dateCard {
+    padding: 1.2rem;
+    gap: 1rem;
+  }
+
+  .dateCardCalendar {
+    min-width: 64px;
+    padding: 0.7rem 0.8rem;
+  }
+
+  .dateCardDay {
+    font-size: 1.9rem;
+  }
+
+  .dateCardTicketBtn {
+    font-size: 0.85rem;
+  }
+}

@@ -1,0 +1,543 @@
+/* ═══════════════════════════════
+   Tour Page — Dynamic Cinematic Template
+   ═══════════════════════════════ */
+
+/* ── Page wrapper ── */
+.page {
+  min-height: 100dvh;
+  background: transparent;
+  color: #fff;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+}
+
+/* ══════════ HERO ══════════ */
+.hero {
+  position: relative;
+  width: 100%;
+  margin-top: -6rem;
+  overflow: hidden;
+}
+
+/* ══════════ MEDIUM LAYOUT (tablet) ══════════ */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero {
+    margin-top: -5.5rem;
+  }
+
+  .bodyShell {
+    width: min(960px, calc(100vw - 4rem));
+    gap: 3rem;
+  }
+
+  .datesTitle {
+    font-size: clamp(1.3rem, 2.2vw, 1.65rem);
+  }
+
+  /* Date cards slightly narrower so 2–3 are visible at once */
+  .dateCard {
+    flex: 0 0 min(280px, 72vw);
+  }
+
+  .dateCardDate {
+    font-size: 1.15rem;
+  }
+
+  .dateCardLocation {
+    font-size: 0.98rem;
+  }
+
+  .postContent {
+    font-size: clamp(0.97rem, 1.6vw, 1.1rem);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero {
+    margin-top: -5.5rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    margin-top: -6.5rem;
+  }
+}
+
+.heroBg {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 0;
+}
+
+.mobileVideo {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .desktopVideo {
+    display: none;
+  }
+  
+  .mobileVideo {
+    display: block;
+  }
+}
+
+.heroBgFallback {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #0d1220 0%, #1a2540 100%);
+  z-index: 0;
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(0deg, rgba(8, 12, 20, 0.92) 0%, rgba(8, 12, 20, 0.45) 40%, rgba(8, 12, 20, 0.15) 70%, transparent 100%),
+    linear-gradient(90deg, rgba(8, 12, 20, 0.6) 0%, transparent 60%);
+}
+
+.heroTicketBtnGreen {
+  background: #b8fd00 !important;
+  color: #000 !important;
+  box-shadow: 0 8px 24px rgba(184, 253, 0, 0.22) !important;
+}
+
+.heroTicketBtnGreen:hover {
+  background: #d4ff40 !important;
+  box-shadow: 0 10px 28px rgba(184, 253, 0, 0.38) !important;
+}
+
+
+
+
+
+.heroTicketBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: #b8fd00;
+  color: #000;
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 800;
+  padding: 1rem 2.2rem;
+  border-radius: 999px;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 0 8px 32px rgba(184, 253, 0, 0.3);
+}
+
+.heroTicketBtn:hover {
+  transform: translateY(-2px);
+  background: #d4ff40;
+  box-shadow: 0 12px 44px rgba(184, 253, 0, 0.45);
+}
+
+@media (max-width: 768px) {
+  .heroTicketBtn {
+    padding: 0.85rem 1.8rem;
+    font-size: 1rem;
+  }
+}
+
+/* scroll cue */
+.scrollCue {
+  position: absolute;
+  bottom: 1.8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  animation: scrollBounce 2.4s ease-in-out infinite;
+  opacity: 0.7;
+}
+
+@keyframes scrollBounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+/* ══════════ BODY ══════════ */
+.body {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0 8rem;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+.bodyShell {
+  width: min(1100px, calc(100vw - max(3rem, 5vw) * 2));
+  max-width: calc(100vw - 2rem);
+  margin: 0 auto;
+  display: grid;
+  gap: 4rem;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+/* ── Eyebrow label ── */
+.eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b8fd00;
+  margin-bottom: 0.5rem;
+}
+
+.datesWrapper {
+  position: relative;
+  margin-top: 2rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.datesHeader {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+  position: relative;
+}
+
+.datesTitle {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+}
+
+.datesControls {
+  display: flex;
+  gap: 0.6rem;
+  position: absolute;
+  right: 0.5rem;
+}
+
+.scrollBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  line-height: 1;
+  padding: 0;
+}
+
+.scrollBtn svg {
+  transition: transform 0.3s ease;
+}
+
+.scrollBtn:hover:not(.scrollBtnDisabled) {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.scrollBtn:active:not(.scrollBtnDisabled) {
+  transform: translateY(0) scale(0.95);
+}
+
+.scrollBtnDisabled {
+  opacity: 0.15;
+  cursor: not-allowed;
+  filter: grayscale(1);
+}
+
+/* Carousel row */
+.datesGrid {
+  display: flex;
+  overflow-x: auto;
+  gap: 1.2rem;
+  padding: 0.5rem 0.2rem 1rem;
+  margin: 0 -0.2rem;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none; /* Firefox */
+  max-width: calc(100% + 0.4rem);
+}
+
+.datesGrid::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.dateCard {
+  flex: 0 0 min(387px, 85vw);
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: pointer;
+  transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  aspect-ratio: 3 / 4;
+}
+
+.dateCard::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background-image: var(--card-image);
+  background-size: cover;
+  background-position: center;
+  filter: blur(14px) saturate(2) brightness(1.1);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 20px;
+}
+
+.dateCard:hover::before {
+  opacity: 0.55;
+}
+
+.dateCard:hover {
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+}
+
+.dateCardImageWrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #111;
+  border-radius: 0;
+  z-index: 0;
+}
+
+.dateCardImageWrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dateCardImageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 12, 20, 0.4) 0%, transparent 60%);
+  z-index: 1;
+}
+
+.dateCardBody {
+  position: relative;
+  z-index: 2;
+  padding: 2.2rem 1.4rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  border-radius: 0 0 20px 20px;
+  text-align: center;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.dateCardBody::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  top: -20px;
+  z-index: -1;
+  background: linear-gradient(to bottom, transparent 0%, rgba(5, 8, 14, 0.15) 40%, rgba(5, 8, 14, 0.45) 100%);
+  backdrop-filter: blur(32px) saturate(160%) brightness(1.1);
+  -webkit-backdrop-filter: blur(32px) saturate(160%) brightness(1.1);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 45%, black 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 45%, black 100%);
+  transform: translateZ(0); /* Fix Safari mask + backdrop-filter rendering bug */
+  border-radius: 0 0 20px 20px;
+}
+
+.dateCardDate {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #fff;
+  letter-spacing: -0.01em;
+}
+
+.dateCardLocation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.dateCardTicketBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #b8fd00;
+  color: #000;
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 0.55rem 1.1rem;
+  border-radius: 999px;
+  width: fit-content;
+  margin-top: 0.25rem;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.dateCardTicketBtn:hover {
+  transform: translateY(-1px);
+  background: #d4ff40;
+}
+
+.dateCardTicketBtnSoldOut {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.5);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.dateCardTicketBtnSoldOut:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.dateCardNoTickets {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.38);
+  font-weight: 600;
+  font-style: italic;
+}
+
+/* ── Post content ── */
+.postContentWrap {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.datesSection {
+  min-width: 0;
+  overflow: visible;
+}
+
+.contentSection {
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.postContent {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.65;
+  font-weight: 700;
+  margin: 0 auto;
+  max-width: 100%;
+  text-align: center;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  box-sizing: border-box;
+}
+
+.postContent p {
+  margin: 0 0 1.2em;
+}
+
+.postContent h2, .postContent h3 {
+  color: #fff;
+  font-weight: 800;
+  margin: 1.6em 0 0.6em;
+  line-height: 1.25;
+}
+
+.postContent a {
+  color: #b8fd00;
+  text-decoration: underline;
+  text-decoration-color: rgba(184, 253, 0, 0.4);
+}
+
+.postContent a:hover {
+  text-decoration-color: rgba(184, 253, 0, 0.9);
+}
+
+.desktopOnly {
+  display: block;
+}
+
+.mobileOnly {
+  display: none;
+}
+
+/* ══════════ RESPONSIVE ══════════ */
+@media (max-width: 768px) {
+  .desktopOnly {
+    display: none;
+  }
+  .mobileOnly {
+    display: block;
+  }
+
+  .body {
+    padding: 3rem 0 9rem;
+  }
+
+  .bodyShell {
+    width: calc(100vw - 3rem);
+    gap: 3rem;
+  }
+
+  .datesWrapper {
+    margin-top: 1rem;
+  }
+
+  .datesGrid {
+    display: flex;
+    overflow-x: auto;
+    gap: 1rem;
+  }
+
+  .dateCard {
+    flex: 0 0 min(280px, 85vw);
+  }
+
+  .dateCardTicketBtn {
+    font-size: 0.85rem;
+  }
+
+  .dateCardLocation {
+    font-size: 1.05rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .body {
+    padding: 2.5rem 0 10rem;
+  }
+
+  .bodyShell {
+    width: calc(100vw - 2.4rem);
+    gap: 3rem;
+  }
+}

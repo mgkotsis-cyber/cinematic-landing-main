@@ -1,0 +1,37 @@
+# dependencies
+/node_modules
+
+# next.js
+/.next
+/.open-next
+/.next_backup*
+/out
+
+# env
+.env*
+!.env.example
+
+# build
+/build
+
+# typescript
+*.tsbuildinfo
+
+# logs
+npm-debug.log*
+
+# vscode
+.vscode
+
+# wrangler
+.dev.vars
+wrangler-state/
+
+# misc
+.DS_Store
+
+# scratch and temporary files
+/scratch
+/tmp_post_sample.json
+/tmp_wordpress_types.txt
+/PLAN_changes.md
